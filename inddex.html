@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>الدار نت | لوحة تحكم الإدارة</title>
+    <!-- Font Family -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           Al-Dar Net | Admin Panel Stylesheet (Modern Theme)
+           ========================================================================== */
+        
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: rgba(37, 99, 235, 0.08);
+            
+            --bg-main: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-input: #f1f5f9;
+            --border-color: #cbd5e1;
+            
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            
+            --shadow-main: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .hidden { display: none !important; }
+        
+        .app-container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .view-section {
+            width: 100%;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Auth Section */
+        #auth-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .auth-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: var(--shadow-main);
+        }
+        
+        .brand-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        
+        .brand-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        
+        .brand-subtitle {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        
+        .auth-form .form-group { margin-bottom: 16px; }
+        
+        /* Form Controls */
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        
+        .form-input, .form-textarea {
+            width: 100%;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            color: var(--text-main);
+            font-family: var(--font-family);
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+            background-color: var(--bg-surface);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+            font-family: monospace;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            font-family: var(--font-family);
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-full { width: 100%; }
+        .btn-primary { background-color: var(--primary); color: #ffffff; }
+        .btn-primary:hover { background-color: var(--primary-hover); }
+        .btn-secondary { background-color: var(--bg-input); border-color: var(--border-color); color: var(--text-main); }
+        .btn-secondary:hover { background-color: var(--border-color); }
+        .btn-success { background-color: var(--success); color: #ffffff; }
+        .btn-success:hover:not(:disabled) { opacity: 0.9; }
+        .btn-outline-danger { background-color: transparent; border-color: var(--danger); color: var(--danger); }
+        .btn-outline-danger:hover { background-color: var(--danger); color: #ffffff; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .btn-rounded {
+            border-radius: 50px !important;
+            padding: 11px 24px !important;
+            font-weight: 700;
+        }
+        
+        /* Dashboard Layout */
+        #dashboard-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .dashboard-header {
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-main);
+        }
+        
+        .header-branding h2 { font-size: 1.2rem; font-weight: 700; }
+        .header-branding span { color: var(--text-muted); font-size: 0.95rem; font-weight: 400; }
+        
+        .header-user-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        
+        .user-email { color: var(--text-muted); font-size: 0.88rem; }
+        
+        .dashboard-content {
+            max-width: 1050px;
+            width: 100%;
+            margin: 24px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+        }
+        
+        .metric-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            text-align: center;
+            box-shadow: var(--shadow-main);
+        }
+        
+        .metric-header { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 6px; }
+        .metric-value { font-size: 2rem; font-weight: 800; color: var(--primary); }
+        .metric-subtext { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+        
+        .upload-panel {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-main);
+        }
+        
+        .panel-header { margin-bottom: 16px; }
+        .panel-header h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 2px; }
+        .panel-header p { color: var(--text-muted); font-size: 0.85rem; }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .category-box {
+            background-color: var(--bg-input);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        
+        .category-box:hover { border-color: var(--primary); }
+        .category-box.active { background-color: var(--primary-light); border-color: var(--primary); }
+        
+        .box-checkbox {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 22px;
+            height: 22px;
+            background-color: var(--bg-surface);
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+        
+        .category-box.active .box-checkbox {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+        
+        .category-box h4 { font-size: 1.1rem; font-weight: 700; color: var(--text-main); margin-bottom: 2px; }
+        .category-box span { font-size: 0.78rem; color: var(--text-muted); }
+        
+        .active-upload-container {
+            border-top: 1px dashed var(--border-color);
+            padding-top: 20px;
+            margin-top: 10px;
+            animation: fadeIn 0.2s ease;
+        }
+        
+        .selected-category-banner {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            color: var(--text-muted);
+        }
+        .selected-category-banner strong { color: var(--primary); }
+
+        /* Distribution Type Selector */
+        .distribution-selector-container {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+        }
+
+        .section-label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: block;
+            color: var(--text-main);
+        }
+
+        .radio-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .radio-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--bg-surface);
+            border: 2px solid var(--border-color);
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .radio-card:hover {
+            border-color: var(--primary);
+        }
+
+        .radio-card input[type="radio"] {
+            accent-color: var(--primary);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .radio-card-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            background-color: var(--primary-light);
+            padding: 8px;
+            border-radius: var(--radius-sm);
+        }
+
+        .radio-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .radio-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .radio-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* 🔴 Modal Popup Styles (القائمة المنبثقة الحديثة) */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(6px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.2s ease-in-out;
+        }
+
+        .modal-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px 24px;
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            animation: modalScale 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes modalScale {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px auto;
+        }
+
+        .modal-icon.warning-icon {
+            background-color: rgba(245, 158, 11, 0.12);
+            color: var(--warning);
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .modal-desc {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .modal-desc strong {
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        
+        .action-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        
+        .report-panel {
+            margin-top: 18px;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px;
+        }
+        
+        .report-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        
+        .report-item {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+        
+        .report-item.success strong { color: var(--success); }
+        .report-item.warning strong { color: var(--warning); }
+        .report-item.danger strong { color: var(--danger); }
+        
+        .upload-progress-container { margin: 14px 0; }
+        
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background-color: var(--bg-surface);
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            background-color: var(--success);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-text {
+            display: block;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        
+        .upload-log-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            max-height: 140px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+        
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .toast {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-right: 4px solid var(--primary);
+            padding: 12px 18px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-main);
+            color: var(--text-main);
+            font-size: 0.88rem;
+            min-width: 280px;
+            animation: slideIn 0.25s ease;
+        }
+        
+        .toast.toast-success { border-right-color: var(--success); }
+        .toast.toast-danger { border-right-color: var(--danger); }
+        .toast.toast-warning { border-right-color: var(--warning); }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- 🔴 القائمة المنبثقة للتنبيه عند اختيار "عام" -->
+    <div id="confirm-modal-backdrop" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-icon warning-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+            </div>
+            <h3 class="modal-title">تنبيه بخصوص التوزيع العام</h3>
+            <p class="modal-desc">
+                عند اختيار التوزيع <strong>العام</strong>، فإن الكروت التي ستدخلها في حقل الإضافة ستكون مصلحة ومتاحة <strong>لكل من يمتلك التطبيق ومسجل فيه</strong>.
+            </p>
+            <div class="modal-actions">
+                <button type="button" id="btn-modal-confirm" class="btn btn-primary btn-rounded">متابعة واستمرار</button>
+                <button type="button" id="btn-modal-cancel" class="btn btn-secondary btn-rounded">إلغاء الاختيار</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="app-container">
+
+        <!-- Auth Section -->
+        <section id="auth-section" class="view-section active">
+            <div class="auth-card">
+                <div class="brand-header">
+                    <h1 class="brand-title">الدار نت</h1>
+                    <p class="brand-subtitle">نظام إدارة الكروت وتوزيع الفئات</p>
+                </div>
+
+                <form id="login-form" class="auth-form" autocomplete="off" onsubmit="return false;">
+                    <div class="form-group">
+                        <label for="admin-email">البريد الإلكتروني للإدارة</label>
+                        <input type="email" id="admin-email" class="form-input" placeholder="admin@aldarnet.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="admin-password">كلمة المرور</label>
+                        <input type="password" id="admin-password" class="form-input" placeholder="••••••••••••" required>
+                    </div>
+
+                    <button type="submit" id="btn-login" class="btn btn-primary btn-full">
+                        <span>تسجيل الدخول</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="view-section hidden">
+            <header class="dashboard-header">
+                <div class="header-branding">
+                    <h2>الدار نت <span>| لوحة الإدارة</span></h2>
+                </div>
+                <div class="header-user-info">
+                    <span id="user-display-email" class="user-email">--</span>
+                    <button id="btn-logout" class="btn btn-outline-danger">تسجيل الخروج</button>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                
+                <section class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-header">فئة 500</div>
+                        <div class="metric-value" id="count-category-500">0</div>
+                        <div class="metric-subtext">كرت متاح</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-header">فئة 1000</div>
+                        <div class="metric-value" id="count-category-1000">0</div>
+                        <div class="metric-subtext">كرت متاح</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-header">فئة 2000</div>
+                        <div class="metric-value" id="count-category-2000">0</div>
+                        <div class="metric-subtext">كرت متاح</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-header">فئة 5000</div>
+                        <div class="metric-value" id="count-category-5000">0</div>
+                        <div class="metric-subtext">كرت متاح</div>
+                    </div>
+                </section>
+
+                <section class="upload-panel">
+                    <div class="panel-header">
+                        <h3>إدارة وتغذية الكروت حسب الفئة</h3>
+                        <p>اختر الفئة المطلوبة، ثم حدد نوع التوزيع قبل معالجة الكروت.</p>
+                    </div>
+
+                    <div class="categories-grid">
+                        <div class="category-box" data-category="500">
+                            <div class="box-checkbox">✓</div>
+                            <h4>فئة 500</h4>
+                            <span>اضغط للتحديد</span>
+                        </div>
+                        <div class="category-box" data-category="1000">
+                            <div class="box-checkbox">✓</div>
+                            <h4>فئة 1000</h4>
+                            <span>اضغط للتحديد</span>
+                        </div>
+                        <div class="category-box" data-category="2000">
+                            <div class="box-checkbox">✓</div>
+                            <h4>فئة 2000</h4>
+                            <span>اضغط للتحديد</span>
+                        </div>
+                        <div class="category-box" data-category="5000">
+                            <div class="box-checkbox">✓</div>
+                            <h4>فئة 5000</h4>
+                            <span>اضغط للتحديد</span>
+                        </div>
+                    </div>
+
+                    <div id="active-upload-container" class="active-upload-container hidden">
+                        <div class="selected-category-banner">
+                            جاري إضافة الكروت إلى: <strong id="selected-category-label">--</strong>
+                        </div>
+
+                        <form id="upload-form" onsubmit="return false;">
+                            
+                            <div class="distribution-selector-container">
+                                <label class="section-label">طريقة توزيع الكروت:</label>
+                                <div class="radio-group">
+                                    <label class="radio-card" for="dist-public">
+                                        <input type="radio" id="dist-public" name="distributionType" value="public">
+                                        <div class="radio-card-icon">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                                        </div>
+                                        <div class="radio-content">
+                                            <span class="radio-title">عام (لجميع المستخدمين)</span>
+                                            <span class="radio-desc">تظهر الكروت في المعرض العام بالتطبيق</span>
+                                        </div>
+                                    </label>
+                                    <label class="radio-card" for="dist-private">
+                                        <input type="radio" id="dist-private" name="distributionType" value="private">
+                                        <div class="radio-card-icon">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                        </div>
+                                        <div class="radio-content">
+                                            <span class="radio-title">خاص (لموزع / عميل معين)</span>
+                                            <span class="radio-desc">شحن كروت موجهة لحساب محدد عبر الـ UID</span>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div id="target-uid-container" class="form-group hidden" style="margin-top: 15px;">
+                                    <label for="target-user-uid">معرّف العميل / الموزع (User UID)</label>
+                                    <input 
+                                        type="text" 
+                                        id="target-user-uid" 
+                                        class="form-input" 
+                                        placeholder="أدخل الـ UID الخاص بالعميل هنا (مثال: k8XjP2m9L0...)"
+                                        style="direction: ltr; text-align: left;">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="raw-cards-input">قائمة الكروت (كل كرت في سطر مستقل):</label>
+                                <textarea 
+                                    id="raw-cards-input" 
+                                    class="form-textarea" 
+                                    rows="8" 
+                                    placeholder="أدخل الكروت هنا...&#10;123456789012345&#10;987654321098765"
+                                    required></textarea>
+                            </div>
+
+                            <div class="action-bar">
+                                <button type="button" id="btn-parse-cards" class="btn btn-secondary">
+                                    فحص الكروت أولاً
+                                </button>
+                                <button type="button" id="btn-upload-cards" class="btn btn-success" disabled>
+                                    رفع الكروت المفحوصة (<span id="valid-count-badge">0</span>)
+                                </button>
+                            </div>
+                        </form>
+
+                        <section id="report-panel" class="report-panel hidden">
+                            <div class="report-summary">
+                                <div class="report-item success">
+                                    <span>الكروت الصالحة:</span>
+                                    <strong id="report-valid-count">0</strong>
+                                </div>
+                                <div class="report-item warning">
+                                    <span>المكررة ضمن النص:</span>
+                                    <strong id="report-duplicate-count">0</strong>
+                                </div>
+                                <div class="report-item danger">
+                                    <span>المرفوضة (قصيرة/فارغة):</span>
+                                    <strong id="report-invalid-count">0</strong>
+                                </div>
+                            </div>
+                            <div class="upload-progress-container hidden" id="progress-container">
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" id="upload-progress-bar" style="width: 0%;"></div>
+                                </div>
+                                <span class="progress-text" id="upload-progress-text">0%</span>
+                            </div>
+                            <div id="upload-log" class="upload-log-box"></div>
+                        </section>
+                    </div>
+                </section>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { 
+            getAuth, 
+            signInWithEmailAndPassword, 
+            signOut, 
+            onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { 
+            getFirestore, 
+            collection, 
+            writeBatch, 
+            doc, 
+            onSnapshot, 
+            query, 
+            where, 
+            serverTimestamp 
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        
+        const firebaseConfig = {
+          apiKey: "AIzaSyC4NOKQwA7m3vnXdZKIjrmxryNnN4JSU30",
+          authDomain: "al-dar-net.firebaseapp.com",
+          projectId: "al-dar-net",
+          storageBucket: "al-dar-net.firebasestorage.app",
+          messagingSenderId: "492090345128",
+          appId: "1:492090345128:web:fbe4930789f428f099e49d"
+        };
+        
+        const firebaseApp = initializeApp(firebaseConfig);
+        const auth = getAuth(firebaseApp);
+        const db = getFirestore(firebaseApp);
+        
+        let parsedValidCards = [];
+        let activeUnsubscribers = [];
+        let currentSelectedCategory = null;
+        
+        const CATEGORY_COLLECTIONS = {
+            "500": "cards_500",
+            "1000": "cards_1000",
+            "2000": "cards_2000",
+            "5000": "cards_5000"
+        };
+        
+        class UIController {
+            static showToast(message, type = 'info') {
+                const container = document.getElementById('toast-container');
+                if (!container) return;
+        
+                const toast = document.createElement('div');
+                toast.className = `toast toast-${type}`;
+                toast.innerText = message;
+                container.appendChild(toast);
+        
+                setTimeout(() => { toast.remove(); }, 4000);
+            }
+        
+            static toggleView(isLoggedIn, userEmail = '') {
+                const authSection = document.getElementById('auth-section');
+                const dashboardSection = document.getElementById('dashboard-section');
+                const userEmailDisplay = document.getElementById('user-display-email');
+        
+                if (isLoggedIn) {
+                    authSection.classList.add('hidden');
+                    dashboardSection.classList.remove('hidden');
+                    userEmailDisplay.innerText = userEmail;
+                } else {
+                    dashboardSection.classList.add('hidden');
+                    authSection.classList.remove('hidden');
+                    userEmailDisplay.innerText = '--';
+                }
+            }
+        
+            static updateMetricCount(categoryId, count) {
+                const element = document.getElementById(`count-category-${categoryId}`);
+                if (element) {
+                    element.innerText = count.toLocaleString('ar-EG');
+                }
+            }
+        
+            static resetUploadForm() {
+                document.getElementById('raw-cards-input').value = '';
+                document.getElementById('target-user-uid').value = '';
+                document.getElementById('btn-upload-cards').disabled = true;
+                document.getElementById('valid-count-badge').innerText = '0';
+                document.getElementById('report-panel').classList.add('hidden');
+                document.getElementById('upload-log').innerHTML = '';
+                
+                const radios = document.querySelectorAll('input[name="distributionType"]');
+                radios.forEach(r => r.checked = false);
+                document.getElementById('target-uid-container').classList.add('hidden');
+                
+                parsedValidCards = [];
+            }
+        
+            static logMessage(message) {
+                const logBox = document.getElementById('upload-log');
+                if (logBox) {
+                    const time = new Date().toLocaleTimeString('ar-EG');
+                    logBox.innerHTML += `<div>[${time}] ${message}</div>`;
+                    logBox.scrollTop = logBox.scrollHeight;
+                }
+            }
+        }
+        
+        class CardParser {
+            static parse(rawText) {
+                const lines = rawText.split(/\r?\n/);
+                const validCards = [];
+                const seenCards = new Set();
+                let duplicateCount = 0;
+                let invalidCount = 0;
+        
+                for (let line of lines) {
+                    const trimmed = line.trim();
+                    if (!trimmed || trimmed.length < 5) {
+                        invalidCount++;
+                        continue;
+                    }
+        
+                    if (seenCards.has(trimmed)) {
+                        duplicateCount++;
+                    } else {
+                        seenCards.add(trimmed);
+                        validCards.push(trimmed);
+                    }
+                }
+        
+                return {
+                    validCards: validCards,
+                    duplicateCount: duplicateCount,
+                    invalidCount: invalidCount
+                };
+            }
+        }
+        
+        class FirestoreEngine {
+            static async uploadBatch(categoryValue, cards, currentUser, isPrivate, targetUid) {
+                const collectionName = CATEGORY_COLLECTIONS[categoryValue];
+                if (!collectionName) {
+                    throw new Error("الفئة المحددة غير صالحة.");
+                }
+        
+                const BATCH_SIZE = 500;
+                const totalCards = cards.length;
+                let uploadedCount = 0;
+        
+                const progressContainer = document.getElementById('progress-container');
+                const progressBar = document.getElementById('upload-progress-bar');
+                const progressText = document.getElementById('upload-progress-text');
+                
+                progressContainer.classList.remove('hidden');
+        
+                for (let i = 0; i < totalCards; i += BATCH_SIZE) {
+                    const chunk = cards.slice(i, i + BATCH_SIZE);
+                    const batch = writeBatch(db);
+        
+                    chunk.forEach(cardCode => {
+                        const docRef = doc(db, collectionName, cardCode);
+                        
+                        batch.set(docRef, {
+                            card: cardCode,
+                            status: 'available',
+                            isPrivate: isPrivate,
+                            assignedTo: isPrivate ? targetUid : null,
+                            createdAt: serverTimestamp(),
+                            usedAt: null,
+                            customerNumber: null,
+                            userUid: null,
+                            createdBy: currentUser.uid,
+                            updatedAt: serverTimestamp()
+                        });
+                    });
+        
+                    await batch.commit();
+                    uploadedCount += chunk.length;
+        
+                    const percentage = Math.round((uploadedCount / totalCards) * 100);
+                    progressBar.style.width = `${percentage}%`;
+                    progressText.innerText = `${percentage}% (${uploadedCount}/${totalCards})`;
+                    UIController.logMessage(`تم رفع دُفعة بنجاح: ${uploadedCount} من أصل ${totalCards}`);
+                }
+        
+                return uploadedCount;
+            }
+        
+            static listenToCategoryMetrics() {
+                activeUnsubscribers.forEach(unsub => unsub());
+                activeUnsubscribers = [];
+        
+                Object.keys(CATEGORY_COLLECTIONS).forEach(categoryId => {
+                    const collectionName = CATEGORY_COLLECTIONS[categoryId];
+                    const q = query(
+                        collection(db, collectionName),
+                        where("status", "==", "available")
+                    );
+        
+                    const unsubscribe = onSnapshot(q, (snapshot) => {
+                        UIController.updateMetricCount(categoryId, snapshot.size);
+                    }, (error) => {
+                        console.error(`خطأ أثناء قراءة إحصائيات ${categoryId}:`, error);
+                    });
+        
+                    activeUnsubscribers.push(unsubscribe);
+                });
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+        
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    UIController.toggleView(true, user.email);
+                    FirestoreEngine.listenToCategoryMetrics();
+                } else {
+                    UIController.toggleView(false);
+                    activeUnsubscribers.forEach(unsub => unsub());
+                    activeUnsubscribers = [];
+                }
+            });
+        
+            const loginForm = document.getElementById('login-form');
+            if (loginForm) {
+                loginForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const email = document.getElementById('admin-email').value;
+                    const password = document.getElementById('admin-password').value;
+                    const btnLogin = document.getElementById('btn-login');
+        
+                    try {
+                        btnLogin.disabled = true;
+                        await signInWithEmailAndPassword(auth, email, password);
+                        UIController.showToast('تم تسجيل الدخول بنجاح', 'success');
+                    } catch (error) {
+                        UIController.showToast('فشل تسجيل الدخول: تحقق من صحة البيانات', 'danger');
+                    } finally {
+                        btnLogin.disabled = false;
+                    }
+                });
+            }
+        
+            const btnLogout = document.getElementById('btn-logout');
+            if (btnLogout) {
+                btnLogout.addEventListener('click', async () => {
+                    await signOut(auth);
+                    UIController.showToast('تم تسجيل الخروج', 'info');
+                });
+            }
+        
+            const categoryBoxes = document.querySelectorAll('.category-box');
+            categoryBoxes.forEach(box => {
+                box.addEventListener('click', () => {
+                    categoryBoxes.forEach(b => b.classList.remove('active'));
+                    box.classList.add('active');
+        
+                    currentSelectedCategory = box.getAttribute('data-category');
+                    document.getElementById('selected-category-label').innerText = `فئة ${currentSelectedCategory}`;
+                    document.getElementById('active-upload-container').classList.remove('hidden');
+                    UIController.resetUploadForm();
+                });
+            });
+
+            // 🔴 عناصر التحكم بالقائمة المنبثقة للتحذير
+            const radioDistributions = document.querySelectorAll('input[name="distributionType"]');
+            const targetUidContainer = document.getElementById('target-uid-container');
+            const confirmModal = document.getElementById('confirm-modal-backdrop');
+            const btnModalConfirm = document.getElementById('btn-modal-confirm');
+            const btnModalCancel = document.getElementById('btn-modal-cancel');
+            const distPublicRadio = document.getElementById('dist-public');
+
+            radioDistributions.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    if (e.target.value === 'public') {
+                        // إظهار القائمة المنبثقة للتحذير فور اختيار عام
+                        confirmModal.classList.remove('hidden');
+                        targetUidContainer.classList.add('hidden');
+                        document.getElementById('target-user-uid').value = '';
+                    } else if (e.target.value === 'private') {
+                        targetUidContainer.classList.remove('hidden');
+                    }
+                });
+            });
+
+            // عند الضغط على متابعة واستمرار داخل النافذة المنبثقة
+            btnModalConfirm.addEventListener('click', () => {
+                confirmModal.classList.add('hidden');
+                UIController.showToast('تم اعتماد التوزيع العام', 'info');
+            });
+
+            // عند الضغط على إلغاء الاختيار داخل النافذة المنبثقة
+            btnModalCancel.addEventListener('click', () => {
+                confirmModal.classList.add('hidden');
+                distPublicRadio.checked = false; // إلغاء تحديد الخيار العام وافتراض وضع لا شيء محدد
+            });
+        
+            const btnParse = document.getElementById('btn-parse-cards');
+            if (btnParse) {
+                btnParse.addEventListener('click', () => {
+                    const rawText = document.getElementById('raw-cards-input').value;
+                    const selectedRadio = document.querySelector('input[name="distributionType"]:checked');
+                    const targetUid = document.getElementById('target-user-uid').value.trim();
+
+                    if (!currentSelectedCategory) {
+                        UIController.showToast('يرجى اختيار فئة الكروت أولاً', 'warning');
+                        return;
+                    }
+
+                    if (!selectedRadio) {
+                        UIController.showToast('يرجى تحديد نوع التوزيع (عام أم خاص) للمتابعة', 'warning');
+                        return;
+                    }
+
+                    if (selectedRadio.value === 'private' && !targetUid) {
+                        UIController.showToast('يرجى إدخال معرّف العميل (User UID) للنوع الخاص', 'warning');
+                        return;
+                    }
+        
+                    if (!rawText.trim()) {
+                        UIController.showToast('يرجى إلصاق قائمة الكروت قبل الفحص', 'warning');
+                        return;
+                    }
+        
+                    const result = CardParser.parse(rawText);
+                    parsedValidCards = result.validCards;
+        
+                    document.getElementById('report-panel').classList.remove('hidden');
+                    document.getElementById('report-valid-count').innerText = result.validCards.length;
+                    document.getElementById('report-duplicate-count').innerText = result.duplicateCount;
+                    document.getElementById('report-invalid-count').innerText = result.invalidCount;
+                    document.getElementById('valid-count-badge').innerText = result.validCards.length;
+        
+                    const btnUpload = document.getElementById('btn-upload-cards');
+                    btnUpload.disabled = result.validCards.length === 0;
+        
+                    if (result.validCards.length > 0) {
+                        UIController.showToast(`تم فحص الكروت بنجاح وهي جاهزة للرفع`, 'success');
+                    } else {
+                        UIController.showToast('لم يتم العثور على كروت صالحة في النص المرفق', 'warning');
+                    }
+                });
+            }
+        
+            const btnUpload = document.getElementById('btn-upload-cards');
+            if (btnUpload) {
+                btnUpload.addEventListener('click', async () => {
+                    const user = auth.currentUser;
+                    const selectedRadio = document.querySelector('input[name="distributionType"]:checked');
+                    const targetUid = document.getElementById('target-user-uid').value.trim();
+
+                    if (!user) {
+                        UIController.showToast('انتهت الجلسة، يرجى إعادة تسجيل الدخول', 'danger');
+                        return;
+                    }
+
+                    if (!selectedRadio) {
+                        UIController.showToast('يرجى تحديد نوع التوزيع للمتابعة', 'warning');
+                        return;
+                    }
+
+                    const isPrivate = selectedRadio.value === 'private';
+
+                    if (isPrivate && !targetUid) {
+                        UIController.showToast('يرجى إدخال معرّف العميل (User UID)', 'warning');
+                        return;
+                    }
+        
+                    try {
+                        btnUpload.disabled = true;
+                        document.getElementById('btn-parse-cards').disabled = true;
+                        UIController.logMessage(`بدء عملية الرفع (${isPrivate ? 'تخصيص لعميل: ' + targetUid : 'توزيع عام'})...`);
+        
+                        const uploadedTotal = await FirestoreEngine.uploadBatch(
+                            currentSelectedCategory, 
+                            parsedValidCards, 
+                            user, 
+                            isPrivate, 
+                            targetUid
+                        );
+        
+                        UIController.showToast(`تم رفع ${uploadedTotal} كرت بنجاح`, 'success');
+                        UIController.logMessage('اكتملت عملية الرفع بنجاح.');
+                        UIController.resetUploadForm();
+                    } catch (error) {
+                        UIController.showToast(`حدث خطأ أثناء الرفع: ${error.message}`, 'danger');
+                        UIController.logMessage(`خطأ: ${error.message}`);
+                    } finally {
+                        document.getElementById('btn-parse-cards').disabled = false;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
